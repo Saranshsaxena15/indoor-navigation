@@ -142,11 +142,11 @@
         { id: "class_room_1", label: "CLASS ROOM 1" },
       ];
 
-      const origin = window.location.origin;
+      const home = new URL("./", window.location.href).href;
       const grid = document.getElementById("qr-grid");
 
       places.forEach((place) => {
-        const deepLink = `${origin}/?start=${encodeURIComponent(place.id)}`;
+        const deepLink = `${home}?start=${encodeURIComponent(place.id)}`;
         const qrImage = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(deepLink)}`;
 
         const card = document.createElement("article");

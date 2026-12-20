@@ -1,3 +1,5 @@
+import { localApi } from "./localApi";
+
 const API_BASE = import.meta.env.VITE_API_BASE || "/api";
 
 async function request(path, options = {}) {
@@ -27,7 +29,7 @@ async function request(path, options = {}) {
   return response.json();
 }
 
-export const api = {
+const remoteApi = {
   getGraph: () => request("/graph"),
   setStart: (nodeId) =>
     request("/set-start", {
@@ -45,3 +47,6 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 };
+
+// VITE_STATIC=1 builds a version that needs no server.
+export const api = import.meta.env.VITE_STATIC ? localApi : remoteApi;

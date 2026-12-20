@@ -1,5 +1,7 @@
 # Indoor navigation
 
+**[Try it live](https://saranshsaxena15.github.io/indoor-navigation/)**. Runs fully in the browser, no server needed. Set `VITE_STATIC=1` when building to get the same version.
+
 GPS does not work well inside buildings. This web app gets you around a campus building instead: scan a QR code to say where you are, pick a room, and follow the route on the floor plan.
 
 ![Floor plan](frontend/public/final_draft.png)

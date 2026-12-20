@@ -1256,3 +1256,28 @@ body {
     border-radius: 24px;
   }
 }
+
+/* Wide screens: map on the left, controls beside it, so the route is never covered. */
+@media (min-width: 1025px) {
+  .design-map-region {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 18px;
+    min-height: 0;
+  }
+
+  .design-map-frame .map-canvas {
+    height: calc(100vh - 44px);
+    max-height: none;
+  }
+
+  .design-bottom-sheet {
+    position: static;
+    height: calc(100vh - 44px);
+    overflow-y: auto;
+  }
+
+  .design-sheet-grid {
+    grid-template-columns: 1fr;
+  }
+}

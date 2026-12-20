@@ -42,7 +42,8 @@ function getNodeIdFromQrPayload(decodedText) {
       return String(parsed.id).trim();
     }
   } catch (_error) {
-    return trimmed;
+    // The printed codes hold a link such as https://.../?start=library
+    return trimmed.match(/[?&](?:start|nodeId)=([^&#]+)/)?.[1] ?? trimmed;
   }
 
   throw new Error("QR payload must contain a nodeId.");
@@ -645,18 +646,6 @@ export default function App() {
             <span className="design-nav-icon">M</span>
             <span>Map</span>
           </button>
-          <button type="button" className="design-nav-item">
-            <span className="design-nav-icon">S</span>
-            <span>Search</span>
-          </button>
-          <button type="button" className="design-nav-item">
-            <span className="design-nav-icon">D</span>
-            <span>Directory</span>
-          </button>
-          <button type="button" className="design-nav-item">
-            <span className="design-nav-icon">C</span>
-            <span>Controls</span>
-          </button>
           <button type="button" className="design-nav-item" onClick={() => setAdminOpen((current) => !current)}>
             <span className="design-nav-icon">A</span>
             <span>{adminOpen ? "Hide Admin" : "Admin Tools"}</span>
@@ -947,7 +936,7 @@ export default function App() {
 
                 <div className="panel-header mini-header">
                   <h3>QR Sheet</h3>
-                  <a className="button-link" href="/qr-sheet.html" target="_blank" rel="noreferrer">
+                  <a className="button-link" href={`${import.meta.env.BASE_URL}qr-sheet.html`} target="_blank" rel="noreferrer">
                     Open Deep-Link QR Codes
                   </a>
                 </div>
@@ -962,18 +951,6 @@ export default function App() {
       </aside>
 
       <main className="design-stage">
-        <div className="design-topbar">
-          <div className="design-search glass-strip">
-            <span className="design-search-icon">Search</span>
-            <input type="text" placeholder="Search destinations, rooms, and facilities..." />
-            <span className="design-search-icon">Voice</span>
-          </div>
-          <div className="design-topbar-actions">
-            <button type="button" className="design-circle-button">N</button>
-            <button type="button" className="design-circle-button">U</button>
-          </div>
-        </div>
-
         <div className="design-mobile-header">
           <div>
             <span className="eyebrow">Indoor Navigation Experience</span>
@@ -985,13 +962,6 @@ export default function App() {
         </div>
 
         <section className="design-map-region">
-          <div className="design-floor-chips">
-            <button type="button" className="design-floor-chip design-floor-chip-active">L4</button>
-            <button type="button" className="design-floor-chip">L3</button>
-            <button type="button" className="design-floor-chip">L2</button>
-            <button type="button" className="design-floor-chip">L1</button>
-          </div>
-
           <div className="design-map-frame">
             <FloorPlanMap
               floorPlan={graph.floorPlan}
@@ -1012,12 +982,6 @@ export default function App() {
               onMapClick={handleMapClick}
               minimal
             />
-          </div>
-
-          <div className="design-map-controls">
-            <button type="button" className="design-circle-button">+</button>
-            <button type="button" className="design-circle-button">-</button>
-            <button type="button" className="design-circle-button design-circle-button-primary">Me</button>
           </div>
 
           <div className="design-bottom-sheet">

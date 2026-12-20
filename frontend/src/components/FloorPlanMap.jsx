@@ -61,7 +61,7 @@ export function FloorPlanMap({
           });
         }}
       >
-        <image href="/2D_Map.png" width={floorPlan.width} height={floorPlan.height} />
+        <image href={`${import.meta.env.BASE_URL}final_draft.png`} width={floorPlan.width} height={floorPlan.height} />
 
         {path.length > 1 && (
           <polyline
